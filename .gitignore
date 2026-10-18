@@ -1,0 +1,10 @@
+# Old color renders and images made from the Rancilio manual photo. The renders
+# for the docs are line art in docs/img/.
+previews/
+preview_lock.png
+
+# FreeCAD backups and Python caches
+*.FCBak
+__pycache__/
+
+.claude/
