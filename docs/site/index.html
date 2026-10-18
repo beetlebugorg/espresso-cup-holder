@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Espresso Cup Holder</title>
+<meta name="description" content="A two-piece printed stand that holds a glass espresso cup under the spouts of a Rancilio Silvia Pro X." />
+<style>/* Styles for the parameter guide: the PDF (body.print) and the web page (body.site).
+   The colors and fonts match beetlebug.org. */
+:root {
+  --bg: #fbfbf9;
+  --bg-raised: #ffffff;
+  --bg-sunken: #f2f2ee;
+  --ink: #16181a;
+  --ink-2: #4a4f55;
+  --ink-3: #80868d;
+  --line: #e2e2dc;
+  --accent: #0a7f63;
+  --grid: rgba(22, 24, 26, 0.045);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  body.site {
+    --bg: #0f1112;
+    --bg-raised: #161a1c;
+    --bg-sunken: #0b0d0e;
+    --ink: #eceeed;
+    --ink-2: #b2b8b6;
+    --ink-3: #7c8482;
+    --line: #262b2d;
+    --accent: #3fd1a6;
+    --grid: rgba(236, 238, 237, 0.04);
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3 { line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 0.5em; font-weight: 650; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); letter-spacing: -0.03em; }
+h2 { font-size: 1.7rem; }
+h3 { font-size: 1.1rem; margin-top: 1.4em; }
+p { margin: 0 0 0.9em; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: 0.86em; }
+code { overflow-wrap: anywhere; }
+.eyebrow { font: 500 0.72rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px; }
+.lede { font-size: 1.15rem; color: var(--ink-2); max-width: 46ch; }
+.small { font-size: 0.82rem; color: var(--ink-3); }
+ul { padding-left: 1.2em; }
+li { margin: 0.2em 0; }
+
+.fig { margin: 0; display: grid; place-items: center; }
+.fig img { width: 100%; height: auto; display: block; }
+.fig .art-dark { display: none; }
+@media (prefers-color-scheme: dark) {
+  body.site .fig .art-light { display: none; }
+  body.site .fig .art-dark { display: block; }
+}
+
+table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+th { text-align: left; font: 500 0.66rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); padding: 6px 8px; border-bottom: 1px solid var(--ink-3); }
+td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.num { font-family: var(--font-mono); white-space: nowrap; }
+.params td:first-child { white-space: nowrap; }
+.params td:first-child code { overflow-wrap: normal; }
+.computed { max-width: 640px; }
+.files { list-style: none; padding: 0; display: grid; gap: 8px; max-width: 520px; }
+.files a { display: block; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg-raised); text-decoration: none; }
+
+/* ---------- PDF: A4 landscape, one section per page ---------- */
+@page { size: A4 landscape; }
+body.print { font-size: 10.5pt; }
+body.print .page { break-after: page; }
+body.print .page:last-child { break-after: auto; }
+body.print .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10mm; align-items: start; }
+body.print .split .fig { position: sticky; top: 0; }
+body.print .cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10mm; align-items: center; height: 180mm; position: relative; overflow: hidden; }
+body.print .cover .meta { position: absolute; left: 0; bottom: 0; margin: 0; color: var(--ink-3); font-size: 8pt; }
+body.print table { font-size: 8pt; break-inside: auto; }
+body.print td { padding: 2.6px 6px; }
+body.print th { padding: 4px 6px; }
+body.print .fig img { max-height: 150mm; width: auto; max-width: 100%; }
+body.print h2 { font-size: 18pt; }
+body.print tr { break-inside: avoid; }
+body.print .fig { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 6mm 6mm; border: 1px solid var(--line); border-radius: 3mm; padding: 4mm; }
+
+/* ---------- Web page ---------- */
+body.site .bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 32px); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font-size: 0.9rem; }
+body.site .bar a { color: var(--ink); text-decoration: none; font-weight: 600; }
+body.site .bar nav { display: flex; gap: clamp(10px, 3vw, 20px); }
+body.site .bar nav a { font-weight: 400; color: var(--ink-2); }
+body.site main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 80px; }
+body.site .page { padding-top: 64px; }
+body.site .cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: center; }
+body.site .cover .meta { grid-column: 1 / -1; color: var(--ink-3); font-size: 0.75rem; margin: 0; }
+body.site .split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+body.site .split .fig { position: sticky; top: 72px; }
+body.site .fig { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; border: 1px solid var(--line); border-radius: 10px; padding: 16px; background-color: var(--bg-raised); }
+@media (max-width: 860px) {
+  body.site .cover, body.site .split { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  body.site .split .fig { position: static; order: -1; }
+  body.site .params td:last-child { min-width: 12em; }
+  body.site .params { display: block; overflow-x: auto; }
+}
+</style>
+</head>
+<body class="site">
+<header class="bar"><a href="https://beetlebug.org/">beetlebug.org</a><nav><a href="https://beetlebug.org/projects/espresso-cup-holder/">Build guide</a><a href="files/parameter_guide.pdf">PDF</a><a href="https://github.com/beetlebugorg/espresso-cup-holder">GitHub</a></nav></header>
+<main>
+<section class="page cover">
+  <div class="cover-text">
+    <p class="eyebrow">Rancilio Silvia Pro X</p>
+    <h1>Espresso Cup Holder</h1>
+    <p class="lede">The parameter guide for the two-piece stand. Each value in the design is listed here with what it does.</p>
+  </div>
+  <figure class="fig">
+  <img class="art-light" src="img/hero-light.png" alt="The assembled cup holder with a glass cup in the cradle" />
+  <img class="art-dark" src="img/hero-dark.png" alt="The assembled cup holder with a glass cup in the cradle" />
+</figure>
+  <p class="meta mono">Made from silvia_cup_holder.scad · 2026-10-18 07930b6</p>
+</section>
+<section class="page split">
+  <div class="text">
+    <p class="eyebrow">Overview</p>
+    <h2>How it works</h2>
+    <p>A short glass espresso cup sits far below the spouts on the Silvia Pro X. The espresso splashes, and the cup slides around on the tray. This stand lifts the cup so the rim is 8 mm below the spouts.</p>
+<ul><li>The <strong>legs piece</strong> spans the cup tray and clips over its sides.</li><li>The <strong>cup piece</strong> is a cradle on a pedestal. A twist lock joins the two pieces: drop the pedestal in, turn it 40°, and it clicks.</li><li>A fin on the back of the cup piece touches the front panel of the machine. Slide the stand back until the fin stops, and the cup is centered under the spouts.</li></ul>
+<p>Every size is a named value in <code>silvia_cup_holder.scad</code>, so you can fit the stand to a different cup or machine. <code>docs/parameter_guide.pdf</code> explains each value.</p>
+    <p class="small">Axes: X goes across the machine, Y goes into the machine, and Z goes up. Z = 0 is the top of the cup tray. All sizes are in millimeters.</p>
+  </div>
+  <figure class="fig">
+  <img class="art-light" src="img/exploded-light.png" alt="The legs piece, the cup piece above it, and the glass cup above that" />
+  <img class="art-dark" src="img/exploded-dark.png" alt="The legs piece, the cup piece above it, and the glass cup above that" />
+</figure>
+</section>
+<section class="page split">
+  <div class="text">
+    <p class="eyebrow">Parameters</p>
+    <h2>Machine</h2>
+    <p>Measure your machine. These values place the stand on the cup tray and set the height of the cup.</p>
+    <table class="params">
+  <thead><tr><th>Parameter</th><th>Value</th><th>What it does</th></tr></thead>
+  <tbody><tr><td><code>grate_width</code></td><td class="num">260 mm</td><td>Width of the cup tray (the grid lid on the drip tray), side to side</td></tr><tr><td><code>grate_t</code></td><td class="num">1.5 mm</td><td>Thickness of the cup tray top sheet</td></tr><tr><td><code>group_y</code></td><td class="num">97 mm</td><td>Distance from the front edge of the cup tray back to the group center (used only to place the holder in the previews)</td></tr><tr><td><code>panel_dist</code></td><td class="num">48 mm</td><td>Distance from the group center back to the lower front panel</td></tr><tr><td><code>spout_height</code></td><td class="num">100 mm</td><td>Height of the spout tips above the grid. The grid has three settings: 80, 90, or 100 mm from the portafilter.</td></tr></tbody>
+</table>
+  </div>
+  <figure class="fig">
+  <img class="art-light" src="img/machine-light.png" alt="Figure for the Machine parameters" />
+  <img class="art-dark" src="img/machine-dark.png" alt="Figure for the Machine parameters" />
+</figure>
+</section>
+<section class="page split">
+  <div class="text">
+    <p class="eyebrow">Parameters</p>
+    <h2>Cup</h2>
+    <p>Measure your cup. The cradle fits the base of the cup, and the cup height sets the gap under the spouts.</p>
+    <table class="params">
+  <thead><tr><th>Parameter</th><th>Value</th><th>What it does</th></tr></thead>
+  <tbody><tr><td><code>cup_base_d</code></td><td class="num">60.25 mm</td><td>Outside diameter of the cup body at the base</td></tr><tr><td><code>cup_height</code></td><td class="num">53 mm</td><td>Cup height from base to rim</td></tr><tr><td><code>handle_angle</code></td><td class="num">0°</td><td>Handle direction in degrees, for the previews only (0 = handle points to the front, toward you)</td></tr></tbody>
+</table>
+  </div>
+  <figure class="fig">
+  <img class="art-light" src="img/cup-light.png" alt="Figure for the Cup parameters" />
+  <img class="art-dark" src="img/cup-dark.png" alt="Figure for the Cup parameters" />
+</figure>
+</section>
+<section class="page split">
+  <div class="text">
+    <p class="eyebrow">Parameters</p>
+    <h2>Fit</h2>
+    <p>These values set how tight each joint is. Change one value at a time, and check it with the fit-test pair.</p>
+    <table class="params">
+  <thead><tr><th>Parameter</th><th>Value</th><th>What it does</th></tr></thead>
+  <tbody><tr><td><code>spout_gap</code></td><td class="num">8 mm</td><td>Gap between the cup rim and the spout tips. This gap lets the portafilter drop and turn out of the group.</td></tr><tr><td><code>cup_clearance</code></td><td class="num">0.8 mm</td><td>Radial clearance between the cup and the cradle wall</td></tr><tr><td><code>grip_interference</code></td><td class="num">0.8 mm</td><td>Squeeze on each side of the cup tray</td></tr><tr><td><code>snap</code></td><td class="num">0.8 mm</td><td>Height of the grip bump inside each leg</td></tr><tr><td><code>fit</code></td><td class="num">0.25 mm</td><td>Twist lock clearance in the hub of the legs piece (radial and vertical)</td></tr><tr><td><code>base_shrink</code></td><td class="num">0.3 mm</td><td>The pedestal bottom and the lug tips are made smaller by this value</td></tr><tr><td><code>lug_trim</code></td><td class="num">1.5°</td><td>degrees off each side of each lug</td></tr><tr><td><code>base_lift</code></td><td class="num">0.4 mm</td><td>The pedestal bottom stays this far above the cup tray. The cone seat in the hub carries the cup piece.</td></tr><tr><td><code>click_depth</code></td><td class="num">0.5 mm</td><td>Depth of the click groove in the pedestal</td></tr><tr><td><code>preload</code></td><td class="num">0.2 mm</td><td>The spring arms push on the groove with this much bend when locked. This removes rattle.</td></tr><tr><td><code>pad_gap</code></td><td class="num">0 mm</td><td>Gap between the push pad and the front panel</td></tr></tbody>
+</table>
+  </div>
+  <figure class="fig">
+  <img class="art-light" src="img/fit-light.png" alt="Figure for the Fit parameters" />
+  <img class="art-dark" src="img/fit-dark.png" alt="Figure for the Fit parameters" />
+</figure>
+</section>
+<section class="page split">
+  <div class="text">
+    <p class="eyebrow">Parameters</p>
+    <h2>Holder</h2>
+    <p>The shape of the two pieces. The section shows the cone seat, the flare, and the core inside the cup piece.</p>
+    <table class="params">
+  <thead><tr><th>Parameter</th><th>Value</th><th>What it does</th></tr></thead>
+  <tbody><tr><td><code>wall</code></td><td class="num">2 mm</td><td>thickness of the cradle wall</td></tr><tr><td><code>cradle_wall_h</code></td><td class="num">6 mm</td><td>height of the ridge around the cup; keep it under the handle</td></tr><tr><td><code>floor_t</code></td><td class="num">3 mm</td><td>sets the height where the flare meets the cradle wall</td></tr><tr><td><code>bar_w</code></td><td class="num">26 mm</td><td>Y size of the bar at the hub</td></tr><tr><td><code>end_w</code></td><td class="num">50 mm</td><td>Y size of the bar at the legs (a long grip stops the bar from turning)</td></tr><tr><td><code>bar_h</code></td><td class="num">5 mm</td><td>Z size of the bar (solid; it lies flat on the cup tray)</td></tr><tr><td><code>edge_c</code></td><td class="num">1 mm</td><td>chamfer on the top edges of the bar</td></tr><tr><td><code>leg_t</code></td><td class="num">4 mm</td><td>leg thickness</td></tr><tr><td><code>leg_drop</code></td><td class="num">8 mm</td><td>how far the legs go down the sides of the cup tray</td></tr><tr><td><code>corner_r</code></td><td class="num">3 mm</td><td>outside corner radius of the legs piece outline</td></tr><tr><td><code>fillet_r</code></td><td class="num">10 mm</td><td>fillet radius between the bar and the hub</td></tr><tr><td><code>pedestal_d</code></td><td class="num">40 mm</td><td>—</td></tr><tr><td><code>flare_r</code></td><td class="num">20 mm</td><td>radius of the curved flare under the cradle</td></tr><tr><td><code>flare_round</code></td><td class="num">3 mm</td><td>radius where the flare meets the cradle wall</td></tr><tr><td><code>core_wall</code></td><td class="num">0.5 mm</td><td>The inside of the cup piece prints as open infill (see part = &quot;core&quot;). Drips go down through the infill and out of the bottom to the cup tray. the core stops this far inside the outside surface</td></tr><tr><td><code>rim_chamfer</code></td><td class="num">1.2 mm</td><td>lead-in chamfer on the inside top edge of the cradle</td></tr><tr><td><code>rim_round</code></td><td class="num">0.8 mm</td><td>radius on the outside top edge of the cradle</td></tr><tr><td><code>fin_w</code></td><td class="num">5 mm</td><td>X size of the push fin at the cup</td></tr><tr><td><code>fin_tip_w</code></td><td class="num">3 mm</td><td>X size of the push fin at the pad</td></tr><tr><td><code>pad_w</code></td><td class="num">14 mm</td><td>X size of the push pad</td></tr><tr><td><code>pad_t</code></td><td class="num">3 mm</td><td>Y size of the push pad</td></tr><tr><td><code>pad_h</code></td><td class="num">16 mm</td><td>height of the push pad above the cup tray</td></tr></tbody>
+</table>
+  </div>
+  <figure class="fig">
+  <img class="art-light" src="img/holder-light.png" alt="Figure for the Holder parameters" />
+  <img class="art-dark" src="img/holder-dark.png" alt="Figure for the Holder parameters" />
+</figure>
+</section>
+<section class="page split">
+  <div class="text">
+    <p class="eyebrow">Parameters</p>
+    <h2>Twist lock</h2>
+    <p>The lugs on the pedestal go down through the keyways in the hub lip. A 40° turn locks them, and the spring arms click into the groove.</p>
+    <table class="params">
+  <thead><tr><th>Parameter</th><th>Value</th><th>What it does</th></tr></thead>
+  <tbody><tr><td><code>lug_count</code></td><td class="num">2</td><td>keep 2: the lock is then the same at each end of the bar</td></tr><tr><td><code>lug_angle</code></td><td class="num">36°</td><td>angular width of each lug</td></tr><tr><td><code>key_angle</code></td><td class="num">42°</td><td>angular width of each keyway in the hub lip</td></tr><tr><td><code>twist</code></td><td class="num">40°</td><td>turn from the keyways to the locked position</td></tr><tr><td><code>lip_t</code></td><td class="num">2.5 mm</td><td>thickness of the hub lip above the lugs</td></tr><tr><td><code>lug_depth</code></td><td class="num">2.4 mm</td><td>how far each lug sticks out from the pedestal</td></tr><tr><td><code>hub_d</code></td><td class="num">58 mm</td><td>outside diameter of the hub</td></tr><tr><td><code>seat</code></td><td class="num">1.5 mm</td><td>depth of the cone seat in the hub top</td></tr><tr><td><code>arm_t</code></td><td class="num">1.6 mm</td><td>thickness of each spring arm</td></tr><tr><td><code>arm_slot</code></td><td class="num">1.2 mm</td><td>width of the slot behind each spring arm</td></tr><tr><td><code>arm_angle</code></td><td class="num">42°</td><td>angular length of each spring arm</td></tr><tr><td><code>lug_gap</code></td><td class="num">0.5 mm</td><td>gap above and outside each lug, under the hub lip</td></tr><tr><td><code>arm_gap</code></td><td class="num">0.4 mm</td><td>gap between each spring arm and the pedestal</td></tr></tbody>
+</table>
+  </div>
+  <figure class="fig">
+  <img class="art-light" src="img/lock-light.png" alt="Figure for the Twist lock parameters" />
+  <img class="art-dark" src="img/lock-dark.png" alt="Figure for the Twist lock parameters" />
+</figure>
+</section>
+<section class="page split">
+  <div class="text">
+    <p class="eyebrow">Parameters</p>
+    <h2>Printing</h2>
+    <p>Both pieces print with no supports. The legs piece prints upside down, and the cup piece prints upright.</p>
+    <table class="params">
+  <thead><tr><th>Parameter</th><th>Value</th><th>What it does</th></tr></thead>
+  <tbody><tr><td><code>overhang</code></td><td class="num">35°</td><td>Steepest overhang, in degrees from vertical. Every face that hangs is at this angle or steeper, and every part starts on the bed or on a layer below it, so nothing needs supports. Cura adds supports above its Support Overhang Angle (40 degrees by default). Keep this value smaller.</td></tr></tbody>
+</table>
+  </div>
+  <figure class="fig">
+  <img class="art-light" src="img/printing-light.png" alt="Figure for the Printing parameters" />
+  <img class="art-dark" src="img/printing-dark.png" alt="Figure for the Printing parameters" />
+</figure>
+</section>
+<section class="page">
+  <p class="eyebrow">Tuning</p>
+  <h2>Fit it to your machine</h2>
+  <p>Open <code>silvia_cup_holder.scad</code> in OpenSCAD and use the Customizer. Change one value at a time, then print the fit-test pair to check it.</p>
+<table class="fix"><thead><tr><th>Problem</th><th>Change</th></tr></thead><tbody><tr><td>The stand slides on the tray</td><td>Raise <code>grip_interference</code> by 0.2</td></tr><tr><td>The legs are too hard to put on</td><td>Lower <code>grip_interference</code> by 0.2</td></tr><tr><td>The click is too stiff</td><td>Set <code>preload</code> to 0.1, or <code>arm_t</code> to 1.4</td></tr><tr><td>The click is too weak</td><td>Set <code>click_depth</code> to 0.7</td></tr><tr><td>The cup is not under the spouts</td><td>Change <code>panel_dist</code>. A larger value moves the cup forward.</td></tr><tr><td>The portafilter hits the cup</td><td>Raise <code>spout_gap</code>, or set <code>spout_height</code> to your grid setting</td></tr></tbody></table>
+  <h3>Values the design computes</h3>
+  <table class="params computed"><tbody><tr><td>Cradle floor top above the cup tray</td><td class="num">39 mm</td></tr><tr><td>Cup rim height above the cup tray</td><td class="num">92 mm</td></tr><tr><td>Legs piece</td><td class="num">266.4 x 58 x 13 mm</td></tr></tbody></table>
+  <p class="small">The design is © 2026 Jeremy Collins under CC BY 4.0. The scripts are MIT. Rancilio and Silvia are trademarks of Rancilio Group. This project is not affiliated with Rancilio.</p>
+</section><section class="page">
+  <p class="eyebrow">Files</p>
+  <h2>Downloads</h2>
+  <ul class="files"><li><a href="files/silvia_cup_holder_legs.stl" download>Legs piece (STL)</a></li><li><a href="files/silvia_cup_holder_cup.3mf" download>Cup piece for Cura (3MF)</a></li><li><a href="files/silvia_cup_holder_fit_legs.stl" download>Fit test, hub (STL)</a></li><li><a href="files/silvia_cup_holder_fit_cup.stl" download>Fit test, pedestal (STL)</a></li><li><a href="files/parameter_guide.pdf" download>Parameter guide (PDF)</a></li></ul>
+  <p>The OpenSCAD and FreeCAD sources are in the <a href="https://github.com/beetlebugorg/espresso-cup-holder">repository</a>.</p>
+</section>
+</main>
+</body>
+</html>

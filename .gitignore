@@ -8,3 +8,7 @@ preview_lock.png
 __pycache__/
 
 .claude/
+
+# Guide build output and its tools
+node_modules/
+docs/guide/build/

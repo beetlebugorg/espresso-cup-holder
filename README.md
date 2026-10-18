@@ -11,6 +11,9 @@ needs no screws, glue, or supports.
 
 The build guide with an interactive 3D view of each step is at
 [beetlebug.org/projects/espresso-cup-holder](https://beetlebug.org/projects/espresso-cup-holder/).
+The parameter guide is at
+[beetlebug.org/espresso-cup-holder](https://beetlebug.org/espresso-cup-holder/) and in
+`docs/parameter_guide.pdf`.
 
 ## How it works
 
@@ -39,7 +42,8 @@ value.
 | `make_3mf.py` | Makes `stl/silvia_cup_holder_cup.3mf` from the cup and core STL files |
 | `stl/` | The print files |
 | `freecad/` | The same design as a FreeCAD document, and the script that makes it |
-| `docs/` | The parameter guide and the images |
+| `docs/` | The parameter guide, its web page in `docs/site/`, and the images |
+| `docs/guide/` | The generator of the parameter guide |
 
 ## What you need
 
@@ -172,6 +176,22 @@ value at a time, then print the fit-test pair to check it.
 
 To make the print files again, export each part from `silvia_cup_holder.scad`
 into `stl/`, then run `python3 make_3mf.py` from the top folder.
+
+## Make the parameter guide again
+
+The guide reads the parameters and their comments from `silvia_cup_holder.scad`,
+and its text from this README. Its figures are line-art renders of meshes that
+OpenSCAD exports. After a change to the design, run:
+
+```sh
+npm install      # once
+npm run guide
+```
+
+It writes `docs/parameter_guide.pdf`, the web page in `docs/site/`, and the
+figures in `docs/img/guide/`. It needs OpenSCAD and Chromium. Set `OPENSCAD` or
+`CHROMIUM` if they are not on the `PATH`. Commit the output. A push to `main`
+publishes `docs/site/` with the figures and the print files to GitHub Pages.
 
 ## License
 

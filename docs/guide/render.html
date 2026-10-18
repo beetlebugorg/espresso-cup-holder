@@ -1,0 +1,99 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Line-art renderer</title>
+<!-- make_guide.mjs loads this page in headless Chromium and calls renderFigure() once for each figure. -->
+<script type="importmap">
+  { "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }
+</script>
+<style>
+  body { margin: 0; background: transparent; }
+</style>
+<script type="module">
+  import * as THREE from "three";
+  import { STLLoader } from "three/addons/loaders/STLLoader.js";
+
+  // The line-art style of beetlebug.org: flat matte fills with dark edges on top.
+  const STYLE = {
+    light: { ink: "#16181a", accent: "#0a7f63", lineOpacity: 0.55, mix: 0.22,
+      fill: { print: "#f3f3ef", buy: "#c3c7ca", dark: "#4a4f55", clear: "#d9eef2" } },
+    dark: { ink: "#eceeed", accent: "#3fd1a6", lineOpacity: 0.5, mix: 0.5,
+      fill: { print: "#3a4144", buy: "#5c6468", dark: "#22272a", clear: "#2c4a52" } },
+  };
+  const loader = new STLLoader();
+  const cache = new Map();
+  const load = (url) => {
+    if (!cache.has(url)) cache.set(url, loader.loadAsync(url).then((g) => (g.computeVertexNormals(), g)));
+    return cache.get(url);
+  };
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  document.body.append(renderer.domElement);
+
+  /**
+   * spec: { width, height, theme, camera: [x, y, z] direction from the target (Z up),
+   *         parts: [{ url, finish, focus, pos: [x, y, z], turn: degrees about Z, pivot: [x, y] }] }
+   * Returns a PNG data URL with a transparent background.
+   */
+  window.renderFigure = async (spec) => {
+    const st = STYLE[spec.theme];
+    const scene = new THREE.Scene();
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb0b0b0, 2.6));
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, -10000, 10000);
+    camera.up.set(0, 0, 1);
+    const key = new THREE.DirectionalLight(0xffffff, 1.8);
+    key.position.set(1, -2, 3);
+    camera.add(key);
+    scene.add(camera);
+
+    const box = new THREE.Box3();
+    for (const p of spec.parts) {
+      const geom = await load(p.url);
+      const c = new THREE.Color(st.fill[p.finish ?? "print"]);
+      if (p.focus) c.lerp(new THREE.Color(st.accent), st.mix);
+      const mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({
+        color: c, roughness: 0.75, metalness: p.finish === "buy" ? 0.35 : 0,
+        transparent: p.finish === "clear", opacity: p.finish === "clear" ? 0.55 : 1,
+        polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+      }));
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geom, 28), new THREE.LineBasicMaterial({
+        color: p.focus ? st.accent : st.ink, transparent: true, opacity: p.focus ? 0.95 : st.lineOpacity,
+      }));
+      // A turn about a vertical axis through the pivot, then a move.
+      const inner = new THREE.Group();
+      inner.add(mesh, edges);
+      const [px, py] = p.pivot ?? [0, 0];
+      inner.position.set(-px, -py, 0);
+      const turn = new THREE.Group();
+      turn.add(inner);
+      turn.rotation.z = ((p.turn ?? 0) * Math.PI) / 180;
+      turn.position.set(px + (p.pos?.[0] ?? 0), py + (p.pos?.[1] ?? 0), p.pos?.[2] ?? 0);
+      scene.add(turn);
+      turn.updateMatrixWorld(true);
+      box.expandByObject(mesh);
+    }
+
+    const sphere = box.getBoundingSphere(new THREE.Sphere());
+    const dir = new THREE.Vector3(...spec.camera).normalize();
+    camera.position.copy(sphere.center).addScaledVector(dir, sphere.radius * 6);
+    camera.lookAt(sphere.center);
+    camera.updateMatrixWorld(true);
+    // Fit the projected box of the parts to the image, with a small margin.
+    const pts = [];
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z])
+      pts.push(new THREE.Vector3(x, y, z).applyMatrix4(camera.matrixWorldInverse));
+    const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    let w = (Math.max(...xs) - Math.min(...xs)) * 1.08, h = (Math.max(...ys) - Math.min(...ys)) * 1.08;
+    const aspect = spec.width / spec.height;
+    if (w / h > aspect) h = w / aspect; else w = h * aspect;
+    Object.assign(camera, { left: cx - w / 2, right: cx + w / 2, top: cy + h / 2, bottom: cy - h / 2 });
+    camera.updateProjectionMatrix();
+
+    renderer.setPixelRatio(1);
+    renderer.setSize(spec.width, spec.height);
+    renderer.setClearColor(0x000000, 0);
+    renderer.render(scene, camera);
+    return renderer.domElement.toDataURL("image/png");
+  };
+  window.rendererReady = true;
+</script>

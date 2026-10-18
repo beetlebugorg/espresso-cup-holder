@@ -1,0 +1,14 @@
+{
+  "name": "espresso-cup-holder",
+  "private": true,
+  "type": "module",
+  "description": "Makes the parameter guide (PDF and web page) for the espresso cup holder.",
+  "scripts": {
+    "guide": "node docs/guide/make_guide.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0",
+    "three": "^0.186.1"
+  },
+  "license": "MIT"
+}
