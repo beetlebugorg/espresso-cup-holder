@@ -10,23 +10,46 @@
   --line: #e2e2dc;
   --accent: #0a7f63;
   --grid: rgba(22, 24, 26, 0.045);
+  /* The other colors of the beetlebug site kit (kit/bb.css), for its header. */
+  --bg-soft: #f2f2ee; --bg-deep: #e8e8e2; --surface: #ffffff; --code-bg: #f2f2ee;
+  --text: #16181a; --text-2: #4a4f55; --text-3: #5f656b; --sib: #4a4f55;
+  --line-strong: #cfcfc7; --accent-strong: #076650; --accent-soft: #dcefe9; --accent-ink: #ffffff;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
 }
+/* The web page has a dark theme. It follows the system, or the theme button of the kit header (data-theme on <html>). */
 @media (prefers-color-scheme: dark) {
-  body.site {
-    --bg: #0f1112;
-    --bg-raised: #161a1c;
-    --bg-sunken: #0b0d0e;
-    --ink: #eceeed;
-    --ink-2: #b2b8b6;
-    --ink-3: #7c8482;
-    --line: #262b2d;
-    --accent: #3fd1a6;
-    --grid: rgba(236, 238, 237, 0.04);
-    color-scheme: dark;
+  :root:not([data-theme="light"]) body.site {
+      --bg: #0f1112;
+      --bg-raised: #161a1c;
+      --bg-sunken: #0b0d0e;
+      --ink: #eceeed;
+      --ink-2: #b2b8b6;
+      --ink-3: #7c8482;
+      --line: #262b2d;
+      --accent: #3fd1a6;
+      --grid: rgba(236, 238, 237, 0.04);
+      --bg-soft: #1d2224; --bg-deep: #262b2d; --surface: #161a1c; --code-bg: #1d2224;
+      --text: #eceeed; --text-2: #b2b8b6; --text-3: #8d9593; --sib: #b2b8b6;
+      --line-strong: #3a4144; --accent-strong: #6fe0bf; --accent-soft: #12302a; --accent-ink: #062018;
+      color-scheme: dark;
   }
+}
+:root[data-theme="dark"] body.site {
+  --bg: #0f1112;
+  --bg-raised: #161a1c;
+  --bg-sunken: #0b0d0e;
+  --ink: #eceeed;
+  --ink-2: #b2b8b6;
+  --ink-3: #7c8482;
+  --line: #262b2d;
+  --accent: #3fd1a6;
+  --grid: rgba(236, 238, 237, 0.04);
+  --bg-soft: #1d2224; --bg-deep: #262b2d; --surface: #161a1c; --code-bg: #1d2224;
+  --text: #eceeed; --text-2: #b2b8b6; --text-3: #8d9593; --sib: #b2b8b6;
+  --line-strong: #3a4144; --accent-strong: #6fe0bf; --accent-soft: #12302a; --accent-ink: #062018;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -56,9 +79,11 @@ li { margin: 0.2em 0; }
 .fig img { width: 100%; height: auto; display: block; }
 .fig .art-dark { display: none; }
 @media (prefers-color-scheme: dark) {
-  body.site .fig .art-light { display: none; }
-  body.site .fig .art-dark { display: block; }
+  :root:not([data-theme="light"]) body.site .fig .art-light { display: none; }
+  :root:not([data-theme="light"]) body.site .fig .art-dark { display: block; }
 }
+:root[data-theme="dark"] body.site .fig .art-light { display: none; }
+:root[data-theme="dark"] body.site .fig .art-dark { display: block; }
 
 table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
 th { text-align: left; font: 500 0.66rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); padding: 6px 8px; border-bottom: 1px solid var(--ink-3); }
@@ -88,10 +113,6 @@ body.print tr { break-inside: avoid; }
 body.print .fig { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 6mm 6mm; border: 1px solid var(--line); border-radius: 3mm; padding: 4mm; }
 
 /* ---------- Web page ---------- */
-body.site .bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 32px); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font-size: 0.9rem; }
-body.site .bar a { color: var(--ink); text-decoration: none; font-weight: 600; }
-body.site .bar nav { display: flex; gap: clamp(10px, 3vw, 20px); }
-body.site .bar nav a { font-weight: 400; color: var(--ink-2); }
 body.site main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 80px; }
 body.site .page { padding-top: 64px; }
 body.site .cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: center; }

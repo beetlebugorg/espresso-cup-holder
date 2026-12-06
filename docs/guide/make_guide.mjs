@@ -8,6 +8,10 @@
 //   docs/site/                 the same guide as a web page, for GitHub Pages
 //   docs/img/guide/            the figures, in a light and a dark version
 //
+// The web page has the header of the beetlebug site kit: docs/guide/bb-header.html and
+// docs/guide/bb-head.html are the templates of the kit, and docs/kit/ has its CSS, script,
+// and fonts. The Pages workflow copies docs/kit/ to kit/ next to the page.
+//
 // The parameter tables come from silvia_cup_holder.scad: the Customizer groups, the
 // values, and the comments. The text comes from README.md. The figures are line-art
 // renders of meshes that OpenSCAD exports from docs/guide/views.scad.
@@ -262,6 +266,22 @@ function pages(data, imgBase) {
   return out.join("\n");
 }
 
+/** The header of the beetlebug site kit, filled for this site. */
+function kitHeader() {
+  const links =
+    '<a href="https://beetlebug.org/projects/espresso-cup-holder/">Build guide</a>' +
+    '<a class="bb-keep" href="files/parameter_guide.pdf">PDF</a>' +
+    '<a href="https://github.com/beetlebugorg/espresso-cup-holder">Source</a>';
+  return readFileSync(`${GUIDE}/bb-header.html`, "utf8")
+    .trim()
+    .replace('<a href="https://beetlebug.org/espresso-cup-holder/">', '<a href="https://beetlebug.org/espresso-cup-holder/" aria-current="page">')
+    .replace("{{HERE_URL}}", "./")
+    .replace("{{GLYPH}}", "ec")
+    .replace("{{HERE_NAME}}", "Espresso cup holder")
+    .replace("{{LINKS}}", links)
+    .replace("{{SIBS}}", "");
+}
+
 function doc({ title, css, body, site }) {
   return `<!doctype html>
 <html lang="en">
@@ -270,10 +290,10 @@ function doc({ title, css, body, site }) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(title)}</title>
 <meta name="description" content="A two-piece printed stand that holds a glass espresso cup under the spouts of a Rancilio Silvia Pro X." />
-<style>${css}</style>
+${site ? `${readFileSync(`${GUIDE}/bb-head.html`, "utf8").trim()}\n<link rel="stylesheet" href="kit/bb.css" />\n<script src="kit/bb.js" defer></script>\n` : ""}<style>${css}</style>
 </head>
 <body class="${site ? "site" : "print"}">
-${site ? `<header class="bar"><a href="https://beetlebug.org/">beetlebug.org</a><nav><a href="https://beetlebug.org/projects/espresso-cup-holder/">Build guide</a><a href="files/parameter_guide.pdf">PDF</a><a href="https://github.com/beetlebugorg/espresso-cup-holder">GitHub</a></nav></header>` : ""}
+${site ? kitHeader() : ""}
 <main>
 ${body}
 </main>

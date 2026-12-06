@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Espresso Cup Holder</title>
 <meta name="description" content="A two-piece printed stand that holds a glass espresso cup under the spouts of a Rancilio Silvia Pro X." />
+<script>try{var t=localStorage.getItem("beetlebug-theme");if(t=="light"||t=="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="kit/bb.css" />
+<script src="kit/bb.js" defer></script>
 <style>/* Styles for the parameter guide: the PDF (body.print) and the web page (body.site).
    The colors and fonts match beetlebug.org. */
 :root {
@@ -17,23 +20,46 @@
   --line: #e2e2dc;
   --accent: #0a7f63;
   --grid: rgba(22, 24, 26, 0.045);
+  /* The other colors of the beetlebug site kit (kit/bb.css), for its header. */
+  --bg-soft: #f2f2ee; --bg-deep: #e8e8e2; --surface: #ffffff; --code-bg: #f2f2ee;
+  --text: #16181a; --text-2: #4a4f55; --text-3: #5f656b; --sib: #4a4f55;
+  --line-strong: #cfcfc7; --accent-strong: #076650; --accent-soft: #dcefe9; --accent-ink: #ffffff;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light;
 }
+/* The web page has a dark theme. It follows the system, or the theme button of the kit header (data-theme on <html>). */
 @media (prefers-color-scheme: dark) {
-  body.site {
-    --bg: #0f1112;
-    --bg-raised: #161a1c;
-    --bg-sunken: #0b0d0e;
-    --ink: #eceeed;
-    --ink-2: #b2b8b6;
-    --ink-3: #7c8482;
-    --line: #262b2d;
-    --accent: #3fd1a6;
-    --grid: rgba(236, 238, 237, 0.04);
-    color-scheme: dark;
+  :root:not([data-theme="light"]) body.site {
+      --bg: #0f1112;
+      --bg-raised: #161a1c;
+      --bg-sunken: #0b0d0e;
+      --ink: #eceeed;
+      --ink-2: #b2b8b6;
+      --ink-3: #7c8482;
+      --line: #262b2d;
+      --accent: #3fd1a6;
+      --grid: rgba(236, 238, 237, 0.04);
+      --bg-soft: #1d2224; --bg-deep: #262b2d; --surface: #161a1c; --code-bg: #1d2224;
+      --text: #eceeed; --text-2: #b2b8b6; --text-3: #8d9593; --sib: #b2b8b6;
+      --line-strong: #3a4144; --accent-strong: #6fe0bf; --accent-soft: #12302a; --accent-ink: #062018;
+      color-scheme: dark;
   }
+}
+:root[data-theme="dark"] body.site {
+  --bg: #0f1112;
+  --bg-raised: #161a1c;
+  --bg-sunken: #0b0d0e;
+  --ink: #eceeed;
+  --ink-2: #b2b8b6;
+  --ink-3: #7c8482;
+  --line: #262b2d;
+  --accent: #3fd1a6;
+  --grid: rgba(236, 238, 237, 0.04);
+  --bg-soft: #1d2224; --bg-deep: #262b2d; --surface: #161a1c; --code-bg: #1d2224;
+  --text: #eceeed; --text-2: #b2b8b6; --text-3: #8d9593; --sib: #b2b8b6;
+  --line-strong: #3a4144; --accent-strong: #6fe0bf; --accent-soft: #12302a; --accent-ink: #062018;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; }
@@ -63,9 +89,11 @@ li { margin: 0.2em 0; }
 .fig img { width: 100%; height: auto; display: block; }
 .fig .art-dark { display: none; }
 @media (prefers-color-scheme: dark) {
-  body.site .fig .art-light { display: none; }
-  body.site .fig .art-dark { display: block; }
+  :root:not([data-theme="light"]) body.site .fig .art-light { display: none; }
+  :root:not([data-theme="light"]) body.site .fig .art-dark { display: block; }
 }
+:root[data-theme="dark"] body.site .fig .art-light { display: none; }
+:root[data-theme="dark"] body.site .fig .art-dark { display: block; }
 
 table { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
 th { text-align: left; font: 500 0.66rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); padding: 6px 8px; border-bottom: 1px solid var(--ink-3); }
@@ -95,10 +123,6 @@ body.print tr { break-inside: avoid; }
 body.print .fig { background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 6mm 6mm; border: 1px solid var(--line); border-radius: 3mm; padding: 4mm; }
 
 /* ---------- Web page ---------- */
-body.site .bar { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 32px); background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); font-size: 0.9rem; }
-body.site .bar a { color: var(--ink); text-decoration: none; font-weight: 600; }
-body.site .bar nav { display: flex; gap: clamp(10px, 3vw, 20px); }
-body.site .bar nav a { font-weight: 400; color: var(--ink-2); }
 body.site main { max-width: 1180px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px) 80px; }
 body.site .page { padding-top: 64px; }
 body.site .cover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 32px; align-items: center; }
@@ -115,7 +139,49 @@ body.site .fig { background-image: linear-gradient(var(--grid) 1px, transparent 
 </style>
 </head>
 <body class="site">
-<header class="bar"><a href="https://beetlebug.org/">beetlebug.org</a><nav><a href="https://beetlebug.org/projects/espresso-cup-holder/">Build guide</a><a href="files/parameter_guide.pdf">PDF</a><a href="https://github.com/beetlebugorg/espresso-cup-holder">GitHub</a></nav></header>
+<header class="bb-top"><div class="bb-wrap">
+  <details class="bb-switch">
+    <summary aria-label="beetlebug projects"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 6.5 8.5 3.5M21 6.5l2.5-3"/><circle cx="16" cy="9" r="4"/><path d="M16 13c-5.5 0-8.5 4-8.5 8.5S11 29 16 29s8.5-3 8.5-7.5S21.5 13 16 13Z"/><path d="M16 13v16"/><path d="M7.5 18 4 16.5M7.6 23.5 4 25M24.5 18l3.5-1.5M24.4 23.5 28 25"/></svg><span>beetlebug</span><span class="bb-caret">▾</span></summary>
+    <div class="bb-menu" role="menu">
+      <a class="bb-home" href="https://beetlebug.org/"><span class="bb-glyph"><svg width="16" height="16" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 6.5 8.5 3.5M21 6.5l2.5-3"/><circle cx="16" cy="9" r="4"/><path d="M16 13c-5.5 0-8.5 4-8.5 8.5S11 29 16 29s8.5-3 8.5-7.5S21.5 13 16 13Z"/><path d="M16 13v16"/><path d="M7.5 18 4 16.5M7.6 23.5 4 25M24.5 18l3.5-1.5M24.4 23.5 28 25"/></svg></span><span class="bb-name">beetlebug.org</span><small>All projects and builds</small></a>
+      <p>Toolkit</p>
+      <a href="https://beetlebug.org/ztcl/"><span class="bb-glyph">tcl</span><span class="bb-name">ztcl</span><small>Tcl in Zig</small></a>
+      <a href="https://beetlebug.org/ztk/"><span class="bb-glyph">tk</span><span class="bb-name">ztk</span><small>Tk in Zig</small></a>
+      <a href="https://beetlebug.org/flight-manual/"><span class="bb-glyph">fm</span><span class="bb-name">Flight Manual</span><small>Docs sites in ztcl</small></a>
+      <a href="https://beetlebug.org/hangar-floor/"><span class="bb-glyph">hf</span><span class="bb-name">Hangar Floor</span><small>Projects run by AI</small></a>
+      <a href="https://beetlebug.org/jcode/"><span class="bb-glyph">jc</span><span class="bb-name">jcode</span><small>Coding agents in a sandbox</small></a>
+      <a href="https://beetlebug.org/tk/"><span class="bb-glyph">wl</span><span class="bb-name">Tk on Wayland</span><small>Tk, step by step</small></a>
+      <p>Apps and games</p>
+      <a href="https://beetlebug.org/lamplighter/"><span class="bb-glyph">ll</span><span class="bb-name">Lamplighter</span><small>A platform game in ztk</small></a>
+      <a href="https://beetlebug.org/dark-alley/"><span class="bb-glyph">da</span><span class="bb-name">Dark Alley</span><small>A system monitor in ztk</small></a>
+      <a href="https://beetlebug.org/ztk-outliner/"><span class="bb-glyph">ol</span><span class="bb-name">Outliner</span><small>Notes in plain files</small></a>
+      <p>Desktop</p>
+      <a href="https://beetlebug.org/boxedin/"><span class="bb-glyph">bx</span><span class="bb-name">BoxedIn</span><small>Tiling for macOS</small></a>
+      <p>Printing</p>
+      <a href="https://zslice.beetlebug.org/docs.html"><span class="bb-glyph">zs</span><span class="bb-name">zslice</span><small>FDM slicer in Zig</small></a>
+      <a href="https://beetlebug.org/printdeck/"><span class="bb-glyph">pd</span><span class="bb-name">printdeck</span><small>Klipper touch deck</small></a>
+      <a href="https://printdeck.beetlebug.org/"><span class="bb-glyph">pc</span><span class="bb-name">printdeck cloud</span><small>Prints from anywhere</small></a>
+      <a href="https://beetlebug.org/tolerance/"><span class="bb-glyph">tl</span><span class="bb-name">tolerance</span><small>Prints that fit</small></a>
+      <a href="https://beetlebug.org/espresso-cup-holder/" aria-current="page"><span class="bb-glyph">ec</span><span class="bb-name">Espresso cup holder</span><small>A stand for a glass cup</small></a>
+      <p>Hardware</p>
+      <a href="https://beetlebug.org/bittlex/"><span class="bb-glyph">bt</span><span class="bb-name">Bittle X pod</span><small>Parts for the robot dog</small></a>
+      <a href="https://beetlebug.org/mini/"><span class="bb-glyph">bm</span><span class="bb-name">Bluespeaker Mini</span><small>A printed desk speaker</small></a>
+      <p>Marine</p>
+      <a href="https://beetlebug.org/lookout-marine/"><span class="bb-glyph">lm</span><span class="bb-name">lookout marine</span><small>ENC chartplotter</small></a>
+      <a href="https://beetlebug.org/chartplotter/"><span class="bb-glyph">cp</span><span class="bb-name">chartplotter</span><small>Chart plotter in Go</small></a>
+      <a href="https://beetlebug.org/tile57/"><span class="bb-glyph">57</span><span class="bb-name">tile57</span><small>Chart engine</small></a>
+      <a href="https://beetlebug.org/tile57-opencpn-plugin/"><span class="bb-glyph">oc</span><span class="bb-name">tile57 for OpenCPN</span><small>OpenCPN plugin</small></a>
+      <p>Images and services</p>
+      <a href="https://beetlebug.org/go-dims/"><span class="bb-glyph">gd</span><span class="bb-name">go-dims</span><small>Image server in Go</small></a>
+      <a href="https://beetlebug.org/mod_dims/"><span class="bb-glyph">md</span><span class="bb-name">mod_dims</span><small>Image module for Apache</small></a>
+      <a href="https://beetlebug.org/tekmetric-mcp/"><span class="bb-glyph">tm</span><span class="bb-name">Tekmetric MCP</span><small>Shop data in plain words</small></a>
+      <a href="https://beetlebug.org/zinkywhat/"><span class="bb-glyph">zw</span><span class="bb-name">zinkywhat</span><small>Inky wHAT driver</small></a>
+    </div>
+  </details>
+  <span class="bb-sep">/</span>
+  <a class="bb-logo" href="./"><span class="bb-glyph">ec</span>Espresso cup holder</a>
+  <nav class="bb-links" aria-label="Site"><a href="https://beetlebug.org/projects/espresso-cup-holder/">Build guide</a><a class="bb-keep" href="files/parameter_guide.pdf">PDF</a><a href="https://github.com/beetlebugorg/espresso-cup-holder">Source</a><button class="bb-theme" type="button"></button></nav>
+</div></header>
 <main>
 <section class="page cover">
   <div class="cover-text">

@@ -27,10 +27,12 @@ jobs:
       - uses: actions/checkout@v5
 
       # npm run guide writes docs/site/ and the PDF. The downloads come from stl/.
+      # docs/kit/ is the copy of the beetlebug site kit that the header of the page uses.
       - name: Stage the site
         run: |
           mkdir -p _site/files _site/img
           cp -r docs/site/. _site/
+          cp -r docs/kit _site/kit
           cp docs/img/guide/*.png _site/img/
           cp stl/*.stl stl/*.3mf docs/parameter_guide.pdf _site/files/
 
